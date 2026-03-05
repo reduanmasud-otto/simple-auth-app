@@ -1,48 +1,71 @@
-# 🔐 SimpleAuth
+# 🔐 SimpleAuth (PHP)
 
-A simple, clean login & registration web app built with Node.js, Express, SQLite and Tailwind CSS.
+A simple, clean login & registration web app built with **pure PHP**, PDO SQLite, and Tailwind CSS. No frameworks. No Composer. Just PHP.
 
 ## Features
 
-- ✅ User registration with validation
-- ✅ Login with bcrypt password check
-- ✅ Session-based auth (express-session)
-- ✅ Password show/hide toggle
-- ✅ Friendly error messages
+- ✅ User registration with server-side validation
+- ✅ Login with `password_verify()` (bcrypt)
+- ✅ Session-based authentication
 - ✅ Protected dashboard route
-- ✅ Landing page
-- ✅ SQLite (zero config database)
+- ✅ Password show/hide toggle
+- ✅ Friendly inline error messages
+- ✅ Landing page with feature grid
+- ✅ SQLite database (zero config)
+- ✅ `.htaccess` for Apache deployment
 
 ## Stack
 
-| Layer      | Tech              |
-|------------|-------------------|
-| Server     | Node.js + Express |
-| Database   | SQLite (better-sqlite3) |
-| Auth       | bcryptjs + express-session |
-| Styles     | Tailwind CSS (CDN) |
+| Layer    | Tech                            |
+|----------|---------------------------------|
+| Language | PHP 8.x                         |
+| Database | SQLite via PDO                  |
+| Auth     | `password_hash()` + PHP sessions|
+| Styles   | Tailwind CSS (CDN)              |
 
 ## Getting Started
 
+### Option 1 — PHP Built-in Server (quickest)
+
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run the server
-npm start
-
-# 3. Open in browser
-open http://localhost:3000
+git clone https://github.com/reduanmasud-otto/simple-auth-app
+cd simple-auth-app
+php -S localhost:8000
 ```
+
+Open: <http://localhost:8000>
+
+### Option 2 — Apache / cPanel / Shared Hosting
+
+1. Upload all `.php` files + `.htaccess` to your `public_html`
+2. Make sure `data/` folder is writable: `chmod 755 data/`
+3. Visit your domain
+
+> **Note:** The `data/app.db` SQLite file is created automatically on first visit.
 
 ## Routes
 
-| Route        | Method | Description                  |
-|-------------|--------|------------------------------|
-| `/home`     | GET    | Landing page                 |
-| `/register` | GET    | Registration form            |
-| `/register` | POST   | Create account (JSON)        |
-| `/login`    | GET    | Login form                   |
-| `/login`    | POST   | Authenticate user (JSON)     |
-| `/dashboard`| GET    | Protected user dashboard     |
-| `/logout`   | GET    | Destroy session + redirect   |
+| File              | URL           | Description              |
+|-------------------|---------------|--------------------------|
+| `index.php`       | `/`           | Redirect based on auth   |
+| `home.php`        | `/home.php`   | Public landing page      |
+| `register.php`    | `/register.php` | Register form + handler |
+| `login.php`       | `/login.php`  | Login form + handler     |
+| `dashboard.php`   | `/dashboard.php` | Protected user page   |
+| `logout.php`      | `/logout.php` | Destroy session          |
+
+## File Structure
+
+```
+simple-auth-app/
+├── index.php          Entry point (smart redirect)
+├── home.php           Landing page
+├── register.php       Registration (GET + POST)
+├── login.php          Login (GET + POST)
+├── dashboard.php      Protected dashboard
+├── logout.php         Logout handler
+├── db.php             PDO SQLite connection
+├── auth.php           Session helpers
+├── .htaccess          Apache rewrite rules
+└── data/              SQLite DB (auto-created, gitignored)
+```

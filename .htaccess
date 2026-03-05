@@ -1,0 +1,19 @@
+Options -Indexes
+
+# Protect data folder
+<FilesMatch "\.db$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Clean URL rewrites (optional — works without these too)
+    RewriteRule ^home$       home.php       [L]
+    RewriteRule ^login$      login.php      [L]
+    RewriteRule ^register$   register.php   [L]
+    RewriteRule ^dashboard$  dashboard.php  [L]
+    RewriteRule ^logout$     logout.php     [L]
+</IfModule>
