@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SimpleAuth — Secure Login Made Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white">
+
+    <!-- Nav -->
+    <nav class="border-b border-white/10 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <span class="text-xl font-bold text-indigo-400">🔐 SimpleAuth</span>
+            <div class="flex items-center gap-3">
+                <a href="/login"
+                   class="text-sm text-gray-300 hover:text-white transition px-4 py-2 rounded-lg">
+                    Sign In
+                </a>
+                <a href="/register"
+                   class="text-sm bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg transition">
+                    Get Started Free
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="py-24 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-block bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-sm px-4 py-1.5 rounded-full mb-6">
+                ✨ Simple. Secure. Fast.
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                Auth that just<br/>
+                <span class="text-indigo-400">works.</span>
+            </h1>
+            <p class="text-gray-400 text-lg max-w-xl mx-auto mb-10">
+                SimpleAuth gives you a clean, secure login and registration system
+                out of the box. No configuration nightmares. No bloat.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="/register"
+                   class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl text-base transition shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+                    Create Free Account →
+                </a>
+                <a href="/login"
+                   class="border border-white/20 hover:border-white/40 text-gray-300 hover:text-white font-semibold px-8 py-4 rounded-xl text-base transition">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-center text-2xl font-bold text-gray-200 mb-12">
+                Everything you need, nothing you don't
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">🔒</div>
+                    <h3 class="font-semibold text-white mb-2">Secure by Default</h3>
+                    <p class="text-gray-400 text-sm">
+                        Passwords are hashed with bcrypt. Sessions are server-side.
+                        No plain-text storage — ever.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="font-semibold text-white mb-2">Instant Setup</h3>
+                    <p class="text-gray-400 text-sm">
+                        Clone, install, run. Up and running in under 60 seconds.
+                        SQLite means zero database configuration.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">🎨</div>
+                    <h3 class="font-semibold text-white mb-2">Clean UI</h3>
+                    <p class="text-gray-400 text-sm">
+                        Tailwind CSS powered. Responsive on every screen size.
+                        Easy to customise and make your own.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">✅</div>
+                    <h3 class="font-semibold text-white mb-2">Form Validation</h3>
+                    <p class="text-gray-400 text-sm">
+                        Server-side validation with clear, friendly error messages.
+                        Duplicate email detection built in.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">👁</div>
+                    <h3 class="font-semibold text-white mb-2">Password Toggle</h3>
+                    <p class="text-gray-400 text-sm">
+                        Users can show or hide their password while typing.
+                        Small detail — big UX win.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 border border-white/10 rounded-2xl p-6">
+                    <div class="text-3xl mb-4">📦</div>
+                    <h3 class="font-semibold text-white mb-2">Minimal Stack</h3>
+                    <p class="text-gray-400 text-sm">
+                        Express + SQLite + bcrypt. No ORMs, no frameworks, no magic.
+                        Pure Node.js you can actually understand.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-6 text-center">
+        <div class="max-w-lg mx-auto">
+            <h2 class="text-3xl font-bold mb-4">Ready to get started?</h2>
+            <p class="text-gray-400 mb-8">Create your account in seconds. No credit card required.</p>
+            <a href="/register"
+               class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl text-base transition">
+                Create Free Account →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 text-center text-gray-600 text-sm">
+        🔐 SimpleAuth — Built with Node.js, Express & Tailwind CSS
+    </footer>
+
+</body>
+</html>
